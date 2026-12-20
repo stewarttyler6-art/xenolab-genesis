@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>XENOLAB // GENESIS</title>
+    <link rel="stylesheet" href="./styles/main.css" />
+  </head>
+  <body>
+    <canvas id="facility-canvas"></canvas>
+
+    <div class="hud-overlay">
+      <!-- Top Telemetry Bar -->
+      <header class="top-bar">
+        <div class="brand">
+          <span class="pulse-dot"></span>
+          <div>
+            <h1>XENOLAB // GENESIS</h1>
+            <p class="sub">ORBITAL CONTAINMENT DECK 04 — EXOTIC DNA SYNTHESIS</p>
+          </div>
+        </div>
+
+        <nav class="camera-nav" id="camera-nav">
+          <button class="nav-btn active" data-target="overview">DECK OVERVIEW</button>
+          <button class="nav-btn" data-target="synthesis">SYNTHESIS CRUCIBLE</button>
+          <button class="nav-btn" data-target="cell-0">CELL 01 · CARBON</button>
+          <button class="nav-btn" data-target="cell-1">CELL 02 · SILICA</button>
+          <button class="nav-btn" data-target="cell-2">CELL 03 · BIO-MECH</button>
+          <button class="nav-btn" data-target="cell-3">CELL 04 · LIGHT-FORM</button>
+        </nav>
+
+        <div class="fps-readout" id="telemetry-readout">
+          <span>GPU HDR MSAA</span>
+          <strong id="fps-counter">60 FPS</strong>
+        </div>
+      </header>
+
+      <!-- Bottom Contextual Inspector -->
+      <aside class="inspector-panel" id="inspector-panel">
+        <div class="panel-header">
+          <span class="tag" id="inspector-tag">FACILITY OVERVIEW</span>
+          <h2 id="inspector-title">All Containment Bays Nominal</h2>
+        </div>
+
+        <p class="panel-desc" id="inspector-desc">
+          Select the central Synthesis Crucible to splice &amp; split exotic DNA domains, or inspect any Holding Cell for macro observation and habitat calibration.
+        </p>
+
+        <!-- Synthesis Chamber Controls -->
+        <div class="controls-group hidden" id="synthesis-controls">
+          <div class="control-row">
+            <label>CARBON (Organic SSS) <span id="val-carbon">40%</span></label>
+            <input type="range" id="mix-carbon" min="0" max="100" value="40" />
+          </div>
+          <div class="control-row">
+            <label>SILICA (Piezo Crystal) <span id="val-silica">20%</span></label>
+            <input type="range" id="mix-silica" min="0" max="100" value="20" />
+          </div>
+          <div class="control-row">
+            <label>BIO-MECH (Nano-Lattice) <span id="val-biomech">20%</span></label>
+            <input type="range" id="mix-biomech" min="0" max="100" value="20" />
+          </div>
+          <div class="control-row">
+            <label>LIGHT-FORM (Photonic) <span id="val-light">20%</span></label>
+            <input type="range" id="mix-light" min="0" max="100" value="20" />
+          </div>
+          <div class="action-buttons">
+            <button class="action-btn primary" id="btn-splice">⚡ SPLICE GENOME</button>
+            <button class="action-btn danger" id="btn-split">✂ LASER SPLIT</button>
+          </div>
+        </div>
+
+        <!-- Holding Cell Controls -->
+        <div class="controls-group hidden" id="cell-controls">
+          <div class="control-row">
+            <label>UV / PHOTONIC EMITTER <span id="val-uv">75%</span></label>
+            <input type="range" id="env-uv" min="0" max="150" value="75" />
+          </div>
+          <div class="control-row">
+            <label>THERMAL / METABOLIC FLUX <span id="val-flux">55%</span></label>
+            <input type="range" id="env-flux" min="10" max="150" value="55" />
+          </div>
+          <div class="control-row">
+            <label>RADIATION / MUTATION PULSE <span id="val-rad">30%</span></label>
+            <input type="range" id="env-rad" min="0" max="100" value="30" />
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
